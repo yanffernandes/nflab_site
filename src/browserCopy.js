@@ -45,9 +45,10 @@ export const browserCopy = {
     ],
     buildTitle: 'Compile no seu Mac.',
     buildLead:
-      'O NF Browser é experimental. A instalação é feita pelo código-fonte, com Xcode e Homebrew no macOS 15.4 ou superior.',
+      'O NF Browser é experimental e roda no macOS 15.4 ou superior. Para compilar o código-fonte, use o Xcode completo com o SDK do macOS 26 e o Homebrew.',
     buildNote:
-      'A preparação baixa o Chromium. O instalador fecha o NF Browser e substitui instalações anteriores.',
+      'A preparação baixa o Chromium. Se já usa o NF Browser, salve seu trabalho e encerre o app antes de atualizar. O instalador guarda uma cópia do app anterior.',
+    updateGuide: 'Atualização e recuperação',
     limitations: 'Limitações do Chromium',
     copy: 'Copiar comandos',
     copied: 'Copiado',
@@ -154,9 +155,10 @@ export const browserCopy = {
     ],
     buildTitle: 'Build it on your Mac.',
     buildLead:
-      'NF Browser is experimental. Build it from source with Xcode and Homebrew on macOS 15.4 or later.',
+      'NF Browser is experimental and runs on macOS 15.4 or later. To build from source, use full Xcode with the macOS 26 SDK and Homebrew.',
     buildNote:
-      'Setup downloads Chromium. The installer quits NF Browser and replaces previous installations.',
+      'Setup downloads Chromium. If you already use NF Browser, save your work and quit the app before updating. The installer keeps a copy of the previous app.',
+    updateGuide: 'Update and recovery guide',
     limitations: 'Chromium limitations',
     copy: 'Copy commands',
     copied: 'Copied',

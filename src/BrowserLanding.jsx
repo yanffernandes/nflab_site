@@ -383,7 +383,7 @@ function Install({ t }) {
       <div>
         <h2 id="nf-build">{t.buildTitle}</h2>
         <p>{t.buildLead}</p>
-        <a className="nf-link" href={repo + '#chromium-engine'}>
+        <a className="nf-link" href={repo + '#chromium-limits'}>
           {t.limitations} <Icon name="external" size={16} />
         </a>
       </div>
@@ -406,7 +406,10 @@ function Install({ t }) {
             </code>
           </pre>
         </div>
-        <p className="nf-note">{t.buildNote}</p>
+        <p className="nf-note">
+          {t.buildNote}{' '}
+          <a href={repo + '/blob/main/CONTRIBUTING.md#update-a-local-installation'}>{t.updateGuide}</a>
+        </p>
       </div>
     </section>
   )
@@ -524,7 +527,7 @@ export function BrowserLanding({ lang, browserHost }) {
         </a>
         <div>
           <a href={repo + '/issues'}>{t.report}</a>
-          <a href={repo + '#open-source--credits'}>{t.credits}</a>
+          <a href={repo + '#license-and-credits'}>{t.credits}</a>
           <a href={repo + '/blob/main/THIRD_PARTY_NOTICES.md'}>{t.notices}</a>
           <a href={repo + '/blob/main/LICENSE'}>GPL-3.0</a>
         </div>

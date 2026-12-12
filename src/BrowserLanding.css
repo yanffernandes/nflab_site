@@ -332,8 +332,8 @@
 .nf-spaces { width: fit-content; margin-top: 28px; }
 .nf-spaces button { gap: 8px; height: 42px; justify-content: center; padding-inline: 18px; font-size: 14px; }
 .nf-detail .nf-note, .nf-install .nf-note { font-size: 14px; margin-top: 12px; color: var(--low); }
-.nf-detail .nf-note a { color: #dfdfe4; text-decoration: underline; text-underline-offset: 4px; }
-.nf-detail .nf-note a:hover { color: #ff8d96; }
+.nf-detail .nf-note a, .nf-install .nf-note a { color: #dfdfe4; text-decoration: underline; text-underline-offset: 4px; }
+.nf-detail .nf-note a:hover, .nf-install .nf-note a:hover { color: #ff8d96; }
 .nf-focus {
   align-self: center;
   height: clamp(456px, 49vw, 552px);
