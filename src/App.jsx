@@ -27,7 +27,7 @@ const content = {
     p0Tag: 'macOS • Open source',
     p0Title: 'NF Browser',
     p0Body:
-      'Compare a mesma página no WebKit e no Chromium, lado a lado. Um navegador para Mac com sessões separadas por espaço, prévias de links e terminal integrado.',
+      'Organize as abas na barra lateral e use seu agente de IA ao lado da página. No Mac, compare também o mesmo site no WebKit e no Chromium.',
     browserSiteLink: 'conhecer o NF Browser →',
     p1Title: 'NFLab MacroPad',
     p1Body:
@@ -66,7 +66,7 @@ const content = {
     p0Tag: 'macOS • Open source',
     p0Title: 'NF Browser',
     p0Body:
-      'Compare the same page in WebKit and Chromium side by side. A browser for Mac with separate sessions for each Space, link previews and a built-in terminal.',
+      'Organize tabs in the sidebar and work with your AI agent right next to the page. Compare the same site in WebKit and Chromium on your Mac.',
     browserSiteLink: 'explore NF Browser →',
     p1Title: 'NFLab MacroPad',
     p1Body:
@@ -91,7 +91,7 @@ function App() {
     (browserHost && /^\/en\/?$/.test(pathname)) || pathname.startsWith('/browser/en') || params.get('lang') === 'en'
   const [lang, setLang] = useState(english ? 'en' : 'pt')
   const t = content[lang]
-  const browserUrl = lang === 'en' ? '/browser/en/' : '/browser/'
+  const browserUrl = 'https://browser.nflab.org/' + (lang === 'en' ? 'en/' : '')
 
   useEffect(() => {
     document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR'
