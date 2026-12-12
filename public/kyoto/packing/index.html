@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#dceaff" />
+  <title>Packing list · Kyoto</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/browser-icon.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #dceaff; color: #172955; font: 16px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+    main { margin: auto; width: min(87%, 570px); padding-block: clamp(28px, 6vh, 70px); }
+    header, label, .progress { display: flex; align-items: center; }
+    header { justify-content: space-between; color: #214eb7; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; font-size: 13px; }
+    h1 { margin: 10px 0 18px; font: 400 clamp(46px, 11vw, 80px)/1.07 Georgia, serif; letter-spacing: -.065em; }
+    .progress { gap: 16px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    progress { flex: 1; min-width: 0; height: 9px; border: none; border-radius: 10px; overflow: hidden; background: #bacff7; }
+    progress::-webkit-progress-bar { background: #bacff7; }
+    progress::-webkit-progress-value { border-radius: 10px; background: #265aca; }
+    progress::-moz-progress-bar { border-radius: 10px; background: #265aca; }
+    form { margin: 28px 0 16px; padding: 0 clamp(16px, 5vw, 30px); background: #f8fbff; border-radius: 20px; }
+    label { min-height: clamp(51px, 8.4vh, 68px); gap: 15px; cursor: pointer; font-size: clamp(17px, 4vw, 21px); font-weight: 500; letter-spacing: -.015em; }
+    label + label { border-top: 1px solid #d8e2fa; }
+    input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #2456c4; cursor: pointer; }
+    input:checked + span { color: #586885; text-decoration: line-through; }
+    a { display: inline-block; color: #1745ad; padding-block: 12px; font-weight: 600; text-underline-offset: 4px; }
+    :focus-visible { outline: 3px solid #be330e; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span data-pt="Kyoto · Japão">Kyoto · Japan</span>
+      <svg aria-hidden="true" width="125" height="44" viewBox="0 0 125 44" fill="none" stroke="currentColor">
+        <path d="M2 30Q30 12 49 20C75 31 51 49 46 32Q40 13 87 16" stroke-dasharray="4 4" stroke-width="1.6"/>
+        <path transform="rotate(-17 105 16)" d="m92 10 3 1 4 3h6l-6-11h4l10 11h6q8 2 0 5h-6l-10 11h-4l6-11h-6l-4 3h-3l2-6Z" fill="currentColor" stroke-linejoin="round"/>
+      </svg>
+    </header>
+    <h1 id="title" data-pt="Na mala">Packing list</h1>
+    <div class="progress">
+      <progress max="6" value="2" aria-labelledby="title"></progress>
+      <output aria-live="polite">2 / 6</output>
+    </div>
+    <form autocomplete="off" aria-labelledby="title">
+      <label><input type="checkbox" checked /><span data-pt="Passaporte">Passport</span></label>
+      <label><input type="checkbox" checked /><span data-pt="Passagens">Tickets</span></label>
+      <label><input type="checkbox" /><span data-pt="Câmera">Camera</span></label>
+      <label><input type="checkbox" /><span data-pt="Adaptador de tomada">Plug adapter</span></label>
+      <label><input type="checkbox" /><span data-pt="Tênis confortável">Walking shoes</span></label>
+      <label><input type="checkbox" /><span data-pt="Guarda-chuva">Umbrella</span></label>
+    </form>
+    <a href="../" data-pt="← Roteiro de Kyoto">← Kyoto itinerary</a>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'pt') {
+      document.documentElement.lang = 'pt-BR'
+      document.title = 'Na mala · Kyoto'
+      document.querySelector('a').href = '../?lang=pt'
+      for (const element of document.querySelectorAll('[data-pt]')) element.textContent = element.dataset.pt
+    }
+    const form = document.querySelector('form')
+    const meter = document.querySelector('progress')
+    const count = document.querySelector('output')
+    function update() {
+      meter.value = form.querySelectorAll(':checked').length
+      count.value = meter.value + ' / ' + meter.max
+    }
+    form.addEventListener('change', update)
+    window.addEventListener('pageshow', update)
+  </script>
+</body>
+</html>

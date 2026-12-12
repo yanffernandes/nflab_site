@@ -95,7 +95,7 @@
     </section>
   </main>
   <footer>
-    <span data-pt="Página de exemplo do NF Browser">Sample page for NF Browser</span>
+    <a id="list" href="packing/" data-pt="Lista de viagem ↗">Packing list ↗</a>
     <a id="back" href="/browser/en/#agent" data-pt="Testar com IA ↗">Try with AI ↗</a>
   </footer>
   <script>
@@ -103,6 +103,7 @@
     document.querySelector(pt ? '[lang="pt-BR"]' : 'a[lang="en"]').setAttribute('aria-current', 'page')
     if (pt) {
       document.documentElement.lang = 'pt-BR'
+      document.getElementById('list').href = 'packing/?lang=pt'
       document.querySelector('nav').setAttribute('aria-label', 'Idioma')
       for (const element of document.querySelectorAll('[data-pt]')) element.textContent = element.dataset.pt
     }
