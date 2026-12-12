@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BrowserLanding } from './BrowserLanding'
 
 const content = {
   pt: {
     navManifesto: 'Manifesto',
     navProjects: 'Projetos',
-    navBrowser: 'NFBrowser',
+    navBrowser: 'NF Browser',
     navAbout: 'Sobre',
     github: 'GitHub',
     eyebrow: 'laboratório experimental sem filtro comercial',
@@ -24,11 +24,11 @@ const content = {
     m3Body: 'Open source, notas públicas e conteúdo técnico quando fizer sentido.',
     projectsTitle: 'Projetos em Destaque',
     projectsTag: 'simples e direto',
-    p0Tag: 'Novo • Dual Engine',
-    p0Title: 'NFBrowser',
+    p0Tag: 'macOS • Open source',
+    p0Title: 'NF Browser',
     p0Body:
-      'Navegador nativo macOS em Swift com arquitetura Dual Engine (WebKit + Chromium), Peek flutuante, Spaces isolados e terminal de agente de IA integrado.',
-    browserSiteLink: 'abrir site do browser →',
+      'Compare a mesma página no WebKit e no Chromium, lado a lado. Um navegador para Mac com sessões separadas por espaço, prévias de links e terminal integrado.',
+    browserSiteLink: 'conhecer o NF Browser →',
     p1Title: 'NFLab MacroPad',
     p1Body:
       'Controlador físico com foco em produtividade e automações, usado como base de experimentos de hardware + software.',
@@ -44,7 +44,7 @@ const content = {
   en: {
     navManifesto: 'Manifesto',
     navProjects: 'Projects',
-    navBrowser: 'NFBrowser',
+    navBrowser: 'NF Browser',
     navAbout: 'About',
     github: 'GitHub',
     eyebrow: 'experimental lab with zero commercial pressure',
@@ -63,11 +63,11 @@ const content = {
     m3Body: 'Open source, public notes, and technical content whenever it makes sense.',
     projectsTitle: 'Featured Projects',
     projectsTag: 'simple and direct',
-    p0Tag: 'New • Dual Engine',
-    p0Title: 'NFBrowser',
+    p0Tag: 'macOS • Open source',
+    p0Title: 'NF Browser',
     p0Body:
-      'Native macOS browser in Swift featuring Dual Engine (WebKit + Chromium), floating Peek modals, isolated Spaces, and built-in AI agent terminal.',
-    browserSiteLink: 'open browser site →',
+      'Compare the same page in WebKit and Chromium side by side. A browser for Mac with separate sessions for each Space, link previews and a built-in terminal.',
+    browserSiteLink: 'explore NF Browser →',
     p1Title: 'NFLab MacroPad',
     p1Body:
       'A physical controller focused on productivity and automation, used as a base for hardware + software experiments.',
@@ -82,47 +82,21 @@ const content = {
   },
 }
 
-function checkIsBrowserSite() {
-  if (typeof window === 'undefined') return false
-  const host = window.location.hostname.toLowerCase()
-  const path = window.location.pathname.toLowerCase()
-  const p = new URLSearchParams(window.location.search).get('p')
-  return host.startsWith('browser.') || host.includes('browser') || path.startsWith('/browser') || p === 'browser'
-}
-
 function App() {
-  const [lang, setLang] = useState('pt')
-  const [view, setView] = useState(() => (checkIsBrowserSite() ? 'browser' : 'lab'))
-  const t = useMemo(() => content[lang], [lang])
+  const { hostname, pathname, search } = window.location
+  const params = new URLSearchParams(search)
+  const browserSite = hostname.startsWith('browser.') || pathname.startsWith('/browser') || params.get('p') === 'browser'
+  const english = pathname.startsWith('/browser/en') || params.get('lang') === 'en'
+  const [lang, setLang] = useState(english ? 'en' : 'pt')
+  const t = content[lang]
+  const browserUrl = lang === 'en' ? '/browser/en/' : '/browser/'
 
   useEffect(() => {
-    const handlePopState = () => {
-      setView(checkIsBrowserSite() ? 'browser' : 'lab')
-    }
-    window.addEventListener('popstate', handlePopState)
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [])
+    document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR'
+  }, [lang])
 
-  if (view === 'browser') {
-    return (
-      <BrowserLanding
-        lang={lang}
-        setLang={setLang}
-        onBackToLab={() => {
-          setView('lab')
-          if (window.history.pushState) {
-            window.history.pushState({}, '', '/')
-          }
-        }}
-      />
-    )
-  }
-
-  const navigateToBrowser = () => {
-    setView('browser')
-    if (window.history.pushState) {
-      window.history.pushState({}, '', '?p=browser')
-    }
+  if (browserSite) {
+    return <BrowserLanding lang={lang} />
   }
 
   return (
@@ -145,14 +119,10 @@ function App() {
           <div className="nav-links">
             <a href="#manifesto">{t.navManifesto}</a>
             <a href="#projects">{t.navProjects}</a>
-            <button
-              type="button"
-              className="nav-browser-highlight"
-              onClick={navigateToBrowser}
-            >
+            <a className="nav-browser-highlight" href={browserUrl}>
               <span className="nav-browser-dot" />
               {t.navBrowser}
-            </button>
+            </a>
             <a href="#about">{t.navAbout}</a>
           </div>
 
@@ -203,13 +173,9 @@ function App() {
 
           <div className="hero-actions fade-up" style={{ animationDelay: '0.34s' }}>
             <a href="#projects" className="btn btn-primary">{t.ctaProjects}</a>
-            <button
-              type="button"
-              className="btn btn-browser"
-              onClick={navigateToBrowser}
-            >
-              🌐 {t.navBrowser} ↗
-            </button>
+            <a className="btn btn-browser" href={browserUrl}>
+              <img src="/browser-icon.png" width="22" height="22" alt="" /> {t.navBrowser} ↗
+            </a>
             <a
               href="https://github.com/yanffernandes"
               target="_blank"
@@ -251,22 +217,18 @@ function App() {
           </div>
 
           <div className="projects-grid">
-            {/* Flagship: NFBrowser */}
+            {/* Flagship: NF Browser */}
             <article className="project-card project-card-flagship">
               <div className="project-card-header">
-                <div className="project-icon">🌐</div>
+                <img src="/browser-icon.png" width="36" height="36" alt="" />
                 <span className="project-pill">{t.p0Tag}</span>
               </div>
               <h3>{t.p0Title}</h3>
               <p>{t.p0Body}</p>
               <div className="project-links">
-                <button
-                  type="button"
-                  className="project-action-btn"
-                  onClick={navigateToBrowser}
-                >
+                <a className="project-action-btn" href={browserUrl}>
                   {t.browserSiteLink}
-                </button>
+                </a>
                 <a
                   href="https://github.com/yanffernandes/nfbrowser"
                   target="_blank"
