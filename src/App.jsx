@@ -85,8 +85,10 @@ const content = {
 function App() {
   const { hostname, pathname, search } = window.location
   const params = new URLSearchParams(search)
-  const browserSite = hostname.startsWith('browser.') || pathname.startsWith('/browser') || params.get('p') === 'browser'
-  const english = pathname.startsWith('/browser/en') || params.get('lang') === 'en'
+  const browserHost = hostname.startsWith('browser.')
+  const browserSite = browserHost || pathname.startsWith('/browser') || params.get('p') === 'browser'
+  const english =
+    (browserHost && /^\/en\/?$/.test(pathname)) || pathname.startsWith('/browser/en') || params.get('lang') === 'en'
   const [lang, setLang] = useState(english ? 'en' : 'pt')
   const t = content[lang]
   const browserUrl = lang === 'en' ? '/browser/en/' : '/browser/'
@@ -96,7 +98,7 @@ function App() {
   }, [lang])
 
   if (browserSite) {
-    return <BrowserLanding lang={lang} />
+    return <BrowserLanding lang={lang} browserHost={browserHost} />
   }
 
   return (

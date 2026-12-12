@@ -243,11 +243,10 @@ function Install({ t }) {
   )
 }
 
-export function BrowserLanding({ lang }) {
+export function BrowserLanding({ lang, browserHost }) {
   const t = browserCopy[lang]
-  const lab =
-    (window.location.hostname.startsWith('browser.') ? 'https://nflab.org/' : '/') +
-    (lang === 'en' ? '?lang=en' : '')
+  const lab = (browserHost ? 'https://nflab.org/' : '/') + (lang === 'en' ? '?lang=en' : '')
+  const base = browserHost ? '/' : '/browser/'
 
   useEffect(() => {
     document.title = 'NF Browser — ' + t.headline.join(' ')
@@ -276,7 +275,7 @@ export function BrowserLanding({ lang }) {
         <div className="nf-actions">
           <div className="nf-lang" role="group" aria-label={t.language}>
             <a
-              href="/browser/"
+              href={base}
               hrefLang="pt-BR"
               lang="pt-BR"
               aria-label="PT — Português"
@@ -285,7 +284,7 @@ export function BrowserLanding({ lang }) {
               PT
             </a>
             <a
-              href="/browser/en/"
+              href={base + 'en/'}
               hrefLang="en"
               lang="en"
               aria-label="EN — English"
@@ -325,7 +324,7 @@ export function BrowserLanding({ lang }) {
             <h2 id="nf-tools">{t.featureHeadline}</h2>
             <div>
               {t.tools.map(([name, description], i) => (
-                <article key={name}>
+                <article key={name} id={i === 2 ? 'agent' : undefined}>
                   <Icon name={['spaces', 'peek', 'terminal'][i]} size={30} />
                   <h3>{name}</h3>
                   <p>{description}</p>

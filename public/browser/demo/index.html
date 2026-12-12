@@ -385,9 +385,10 @@ corner-shape: <b>scoop</b>;</pre>
     <script>
       const el = (id) => document.getElementById(id)
       const pt = new URLSearchParams(location.search).get('lang') === 'pt'
+      const base = location.hostname === 'browser.nflab.org' ? '/' : '/browser/'
+      document.querySelector('.brand').href = pt ? base : base + 'en/'
       if (pt) {
         document.documentElement.lang = 'pt-BR'
-        document.querySelector('.brand').href = '/browser/'
         document.querySelector('nav').setAttribute('aria-label', 'Exemplos')
         el('css-title').textContent = 'Círculo ou estrela?'
         document.querySelector('#css .lead').textContent = 'Mesmo CSS. Compare os cantos.'
